@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wabb | Edit Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+
+<header>
+    <div class="logo">Wabb</div>
+    <nav>
+        {% if session.get('username') %}
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('create') }}">Create</a>
+            <a href="{{ url_for('library') }}">Library</a>
+            <a href="{{ url_for('logout') }}">Logout ({{ session.get('username') }})</a>
+        {% else %}
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('library') }}">Library</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section id="create-story">
+    <h2>Edit Your Story</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="flash-message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form class="story-form" method="POST" enctype="multipart/form-data">
+        <label for="title">Story Title:</label>
+        <input type="text" id="title" name="title" value="{{ story.title }}" placeholder="Enter story title" required />
+
+        <label for="chapter">Story Content:</label>
+        <textarea id="chapter" name="chapter" placeholder="Write your story here..." required>{{ story.chapter }}</textarea>
+
+        <label for="photo">Upload New Cover Photo (optional):</label>
+        <input type="file" id="photo" name="photo" accept="image/*" />
+        <p style="font-size: 14px; color: #666; margin-top: -10px;">Leave empty to keep current photo</p>
+
+        <button type="submit">Update Story</button>
+    </form>
+
+    <a href="{{ url_for('library') }}">
+        <button style="background-color: #666; margin-top: 20px;">Cancel</button>
+    </a>
+</section>
+
+</body>
+</html>
